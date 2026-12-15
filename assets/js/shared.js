@@ -356,6 +356,7 @@ if (PAGE_LANG === 'nl') {
     })
 
     Object.assign(LABELS.taxon_rank, {
+        cultivar: 'cultivar',
         stirps: 'stirps',
         race: 'ras',
         aberration: 'aberratie',
@@ -626,6 +627,12 @@ function formatTaxonName (name, authorship, rank) {
         const end = document.createElement('i')
         end.textContent = parts[3]
         fragment.append(end)
+    } else if ('cultivar' === rank) {
+        const parts = name.match(/^(\S+ \S+)(.+?)( \S+)$/)
+        const start = document.createElement('i')
+        start.textContent = parts[1]
+        fragment.append(start)
+        fragment.append(parts[3])
     } else {
         fragment.append(name)
     }

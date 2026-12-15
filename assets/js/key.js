@@ -131,6 +131,11 @@
                     const end = document.createElement('i')
                     end.textContent = parts[3]
                     fragment.append(end)
+                } else if ('cultivar' === taxon.taxonRank) {
+                    const start = document.createElement('i')
+                    start.textContent = `${taxon.genericName} ${taxon.specificEpithet}`
+                    fragment.append(start)
+                    fragment.append(` '${taxon.cultivarEpithet}'`)
                 } else {
                     fragment.append(name)
                 }
